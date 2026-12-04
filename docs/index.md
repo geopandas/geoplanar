@@ -29,5 +29,5 @@ reference
 ```{toctree}
 :hidden:
 :caption: For contributors
-GitHub <https://github.com/sjsrey/geoplanar>
+GitHub <https://github.com/geopandas/geoplanar>
 ```

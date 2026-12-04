@@ -4,7 +4,7 @@ Planar enforcement for polygon geoseries
 
 ![mexico-us](https://i.imgur.com/CFgnecL.png)
 
-[![unittests](https://github.com/sjsrey/geoplanar/workflows/.github/workflows/unittests.yml/badge.svg)](https://github.com/sjsrey/geoplanar/actions?query=workflow%3A.github%2Fworkflows%2Funittests.yml)
+[![unittests](https://github.com/geopandas/geoplanar/workflows/.github/workflows/unittests.yml/badge.svg)](https://github.com/geopandas/geoplanar/actions?query=workflow%3A.github%2Fworkflows%2Funittests.yml)
 |[![Documentation Status](https://readthedocs.org/projects/geoplanar/badge/?version=latest)](https://geoplanar.readthedocs.io/en/latest/?badge=latest)
 [![DOI](https://zenodo.org/badge/382492314.svg)](https://zenodo.org/badge/latestdoi/382492314)
 
@@ -16,11 +16,11 @@ Planar enforcement for polygon geoseries
 for polygon geoseries including:
 
 
-- [gaps](https://github.com/sjsrey/geoplanar/blob/main/notebooks/gaps.ipynb)
-- [nonplanar coincident edges](https://github.com/sjsrey/geoplanar/blob/main/notebooks/nonplanaredges.ipynb)
-- [nonplanar touches](https://github.com/sjsrey/geoplanar/blob/main/notebooks/nonplanartouches.ipynb)
-- [overlaps](https://github.com/sjsrey/geoplanar/blob/main/notebooks/overlaps.ipynb)
-- [holes](https://github.com/sjsrey/geoplanar/blob/main/notebooks/holes.ipynb)
+- [gaps](https://github.com/geopandas/geoplanar/blob/main/notebooks/gaps.ipynb)
+- [nonplanar coincident edges](https://github.com/geopandas/geoplanar/blob/main/notebooks/nonplanaredges.ipynb)
+- [nonplanar touches](https://github.com/geopandas/geoplanar/blob/main/notebooks/nonplanartouches.ipynb)
+- [overlaps](https://github.com/geopandas/geoplanar/blob/main/notebooks/overlaps.ipynb)
+- [holes](https://github.com/geopandas/geoplanar/blob/main/notebooks/holes.ipynb)
 
 
 ## Status

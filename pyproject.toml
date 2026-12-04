@@ -30,7 +30,7 @@ dependencies = [
 
 [project.urls]
 Home = "https://geoplanar.readthedocs.io"
-Repository = "https://github.com/sjsrey/geoplanar"
+Repository = "https://github.com/geopandas/geoplanar"
 
 [tool.setuptools.packages.find]
 include = [
