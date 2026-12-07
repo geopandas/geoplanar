@@ -38,6 +38,15 @@ include = [
     "geoplanar.*",
 ]
 
+[tool.codespell]
+skip = "*.xml"
+ignore-regex = "[A-Za-z0-9+/\\\\]{100,}"
+ignore-words-list = [
+    "BU",
+    "Childs",
+    "ND",
+]
+
 [tool.coverage.run]
 source = ['geoplanar']
 omit = ["geoplanar/tests/*"]

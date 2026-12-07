@@ -222,7 +222,7 @@ def merge_overlaps(gdf, merge_limit, overlap_limit):
     Parameters
     ----------
     gdf : GeoDataFrame
-        GeoDataFrame with polygon or mutli polygon geometry
+        GeoDataFrame with polygon or multi polygon geometry
     merge_limit : float
         area of overlapping polygons that are to be merged with neighbors no matter the
         size of the overlap
@@ -295,7 +295,7 @@ def merge_touching(gdf, index, largest=None):
     Parameters
     ----------
     gdf : GeoDataFrame
-        GeoDataFrame with polygon or mutli polygon geometry
+        GeoDataFrame with polygon or multi polygon geometry
     index : list of indexes
         list of indexes of polygons in gdf to merge or remove
     largest : bool (default None)
