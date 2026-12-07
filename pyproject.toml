@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=77.0.0", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -10,12 +10,12 @@ dynamic = ["version"]
 authors = [
     {name = "Serge Rey", email = "sjsrey@gmail.com"},
 ]
-license = {text = "3-Clause BSD"}
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 description = "Geographic planar enforcement of polygon geoseries"
 readme = "README.md"
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: GIS",
