@@ -32,6 +32,16 @@ dependencies = [
 Home = "https://geoplanar.readthedocs.io"
 Repository = "https://github.com/geopandas/geoplanar"
 
+[dependency-groups]
+tests = [
+    "pytest",
+    "pytest-cov",
+]
+dev = [
+    "pre-commit",
+    {include-group = "tests"},
+]
+
 [tool.setuptools.packages.find]
 include = [
     "geoplanar",
