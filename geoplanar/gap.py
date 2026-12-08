@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 #
+from collections import defaultdict
+
 import geopandas
 import numpy as np
 import pandas as pd
 import shapely
-from packaging.version import Version
-from collections import defaultdict
 from esda.shape import isoperimetric_quotient
-
+from packaging.version import Version
 
 __all__ = ["gaps", "fill_gaps", "snap"]
 
@@ -60,7 +60,7 @@ def gaps(gdf):
     return polygons.drop(poly_idx).reset_index(drop=True)
 
 
-def fill_gaps(gdf, gap_df=None, strategy='largest', inplace=False):
+def fill_gaps(gdf, gap_df=None, strategy="largest", inplace=False):
     """Fill gaps in a GeoDataFrame by merging them with neighboring polygons.
 
     Parameters
@@ -69,7 +69,7 @@ def fill_gaps(gdf, gap_df=None, strategy='largest', inplace=False):
         A GeoDataFrame containing polygon or multipolygon geometries.
 
     gap_df : GeoDataFrame, optional
-        A GeoDataFrame containing the gaps to be filled. If None, gaps will be 
+        A GeoDataFrame containing the gaps to be filled. If None, gaps will be
         automatically detected within `gdf`.
 
     strategy : {'smallest', 'largest', 'compact', None}, default 'largest'
@@ -77,19 +77,19 @@ def fill_gaps(gdf, gap_df=None, strategy='largest', inplace=False):
           - 'smallest': Merge each gap with the smallest neighboring polygon.
           - 'largest' : Merge each gap with the largest neighboring polygon.
           - 'compact' : Merge each gap with the neighboring polygon that results in
-                        the new polygon having the highest compactness 
+                        the new polygon having the highest compactness
                         (isoperimetric quotient).
           - None      : Merge each gap with the first available neighboring polygon
                         (order is indeterminate).
 
     inplace : bool, default False
-        If True, modify the input GeoDataFrame in place. Otherwise, return a new 
+        If True, modify the input GeoDataFrame in place. Otherwise, return a new
         GeoDataFrame with the gaps filled.
 
     Returns
     -------
     GeoDataFrame or None
-        A new GeoDataFrame with gaps filled if `inplace` is False. Otherwise, 
+        A new GeoDataFrame with gaps filled if `inplace` is False. Otherwise,
         modifies `gdf` in place and returns None.
     """
     if gap_df is None:
@@ -110,16 +110,16 @@ def fill_gaps(gdf, gap_df=None, strategy='largest', inplace=False):
     for g_ix in range(len(gap_df)):
         neighbors = gdf_idx[gap_idx == g_ix]
 
-        if strategy == 'compact':
+        if strategy == "compact":
             # Find the neighbor that results in the highest IQ
             gap_geom = shapely.make_valid(gap_df.geometry.iloc[g_ix])
             best_iq = -1
             best_neighbor = None
             neighbor_geometries = gdf.geometry.iloc[neighbors].apply(shapely.make_valid)
-            for neighbor, neighbor_geom in zip(neighbors, neighbor_geometries):
-                combined_geom = shapely.union_all(
-                    [neighbor_geom, gap_geom]
-                )
+            for neighbor, neighbor_geom in zip(
+                neighbors, neighbor_geometries, strict=False
+            ):
+                combined_geom = shapely.union_all([neighbor_geom, gap_geom])
                 iq = isoperimetric_quotient(combined_geom)
                 if iq > best_iq:
                     best_iq = iq
@@ -127,7 +127,7 @@ def fill_gaps(gdf, gap_df=None, strategy='largest', inplace=False):
             to_merge[best_neighbor].add(g_ix)
         elif strategy is None:  # don't care which polygon we attach cap to
             to_merge[gdf.index[neighbors[0]]].add(g_ix)
-        elif strategy == 'largest':
+        elif strategy == "largest":
             # Attach to the largest neighbor
             to_merge[gdf.iloc[neighbors].area.idxmax()].add(g_ix)
         else:

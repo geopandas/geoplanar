@@ -12,11 +12,9 @@ import geoplanar
 @pytest.fixture
 def test_polygons():
     # Polygon A: square
-    coords1 = [[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]]
+    poly1 = Polygon([[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]])
     # Polygon B: touches Polygon A at an edge but not properly snapped (non-planar)
-    coords2 = [[10, 2], [10, 8], [20, 8], [20, 2], [10, 2]]
-    poly1 = Polygon(coords1)
-    poly2 = Polygon(coords2)
+    poly2 = Polygon([[10, 2], [10, 8], [20, 8], [20, 2], [10, 2]])
     gdf = gpd.GeoDataFrame(geometry=[poly1, poly2])
     return gdf
 
@@ -41,8 +39,7 @@ class TestPlanar:
 
         gdf1 = geoplanar.fix_npe_edges(self.gdf)
         assert_equal(
-            gdf1.geometry[0].wkt,
-            "POLYGON ((0 0, 0 10, 10 10, 10 2, 10 0, 0 0))"
+            gdf1.geometry[0].wkt, "POLYGON ((0 0, 0 10, 10 10, 10 2, 10 0, 0 0))"
         )
 
         res_str = geoplanar.non_planar_edges(self.gdf_str)
@@ -51,15 +48,13 @@ class TestPlanar:
         gdf1_str = geoplanar.fix_npe_edges(self.gdf_str)
         assert_equal(
             gdf1_str.geometry.iloc[0].wkt,
-            "POLYGON ((0 0, 0 10, 10 10, 10 2, 10 0, 0 0))"
+            "POLYGON ((0 0, 0 10, 10 10, 10 2, 10 0, 0 0))",
         )
 
     def test_check_validity(self, test_polygons):
         violations = geoplanar.check_validity(test_polygons)
         assert "nonplanaredges" in violations
-        assert len(violations["nonplanaredges"].adjacency) > 0
+        assert len(violations["nonplanaredges"].adjacency) == 2
         assert isinstance(violations["gaps"], gpd.GeoSeries)
         assert isinstance(violations["overlaps"], np.ndarray)
-        assert violations["overlaps"].shape[1] == 0 or violations["overlaps"].shape[1] == 2
-        
-
+        assert violations["overlaps"].shape == (2, 0)
