@@ -110,6 +110,9 @@ cache/
 .gpkg-wal
 .gpkg-shm
 
+# Lock files from uv, pixi
+*.lock
+
 # my playing files
 sandbox/
 run/
