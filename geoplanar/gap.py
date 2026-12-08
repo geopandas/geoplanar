@@ -18,7 +18,7 @@ GPD_GE_100 = Version(geopandas.__version__) >= Version("1.0.0dev")
 def gaps(gdf):
     """Find gaps in a geodataframe.
 
-    A gap (emply sliver polygon) is a set of points that:
+    A gap (empty sliver polygon) is a set of points that:
 
     - are not contained by any of the geometries in the geoseries
     - are not contained by the external polygon
