@@ -5,8 +5,8 @@ import geopandas
 import libpysal
 import numpy as np
 import pandas as pd
-from packaging.version import Version
 from esda.shape import isoperimetric_quotient
+from packaging.version import Version
 
 __all__ = [
     "overlaps",
@@ -201,9 +201,7 @@ def is_overlapping(gdf):
     else:
         overlaps = gdf.sindex.query_bulk(gdf.geometry, predicate="overlaps")
 
-    if overlaps.shape[1] > 0:
-        return True
-    return False
+    return overlaps.shape[1] > 0
 
 
 def merge_overlaps(gdf, merge_limit, overlap_limit):

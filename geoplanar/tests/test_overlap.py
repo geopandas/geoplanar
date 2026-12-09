@@ -2,16 +2,16 @@
 
 import geopandas
 import numpy
-from numpy.testing import assert_equal
-from shapely.geometry import box
-from packaging.version import Version
 import pytest
+from numpy.testing import assert_equal
+from packaging.version import Version
+from shapely.geometry import box
 
 from geoplanar.overlap import (
     is_overlapping,
+    isolate_overlaps,
     merge_overlaps,
     merge_touching,
-    isolate_overlaps,
     trim_overlaps,
 )
 
@@ -60,7 +60,7 @@ class TestOverlap:
         gdf1 = trim_overlaps(self.gdf2, strategy="smallest")
         assert_equal(gdf1.area.values, numpy.array([100.0, 100.0, 0.0]))
 
-        gdf = trim_overlaps(self.gdf2, strategy="compact")
+        gdf1 = trim_overlaps(self.gdf2, strategy="compact")
         assert_equal(gdf1.area.values, numpy.array([100.0, 100.0, 0.0]))
 
     def test_merge_overlaps(self):

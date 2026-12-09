@@ -36,7 +36,7 @@ class TestGap:
         assert_equal(gdf1.area.values, numpy.array([108.0, 32.0]))
 
     def test_fill_gaps_smallest(self):
-        gdf1 = fill_gaps(self.gdf, strategy='smallest')
+        gdf1 = fill_gaps(self.gdf, strategy="smallest")
         assert_equal(gdf1.area.values, numpy.array([100.0, 40.0]))
 
     def test_fill_gaps_none(self):

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 #
 import geopandas
-import pandas as pd
 from packaging.version import Version
 
 __all__ = ["add_interiors", "missing_interiors"]
